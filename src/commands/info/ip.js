@@ -1,31 +1,17 @@
-const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
+﻿const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const config = require("../../config/config.json");
 
 module.exports = {
   data: new SlashCommandBuilder()
     .setName("ip")
-    .setDescription("Displays connection addresses and versions for Nocalia"),
-  async execute(interaction, client) {
-    const javaHost = process.env.NOCALIA_MC_HOST || config.minecraft.defaultHost;
-    const version = config.minecraft.version || "26.2";
-
+    .setDescription("Server address (coming soon)"),
+  async execute(interaction) {
     const embed = new EmbedBuilder()
       .setColor(config.theme.primaryColor)
-      .setTitle("Nocalia — Server Address")
-      .addFields(
-        {
-          name: "🎮 Minecraft Java",
-          value: `\`\`\`${javaHost}\`\`\`\nVersion: **${version}**`,
-          inline: false
-        },
-        {
-          name: "🌐 Website",
-          value: "https://nocaliamc.com",
-          inline: false
-        }
-      )
+      .setTitle("Nocalia — Coming Soon")
+      .setDescription("🚧 This feature is **coming soon**. Stay tuned!")
       .setFooter({ text: "Nocalia" });
 
-    await interaction.reply({ embeds: [embed] });
+    await interaction.reply({ embeds: [embed], ephemeral: true });
   }
 };

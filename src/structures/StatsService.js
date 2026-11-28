@@ -59,15 +59,13 @@ class StatsService {
     // 1. Fetch Minecraft server data
     const host = process.env.NOCALIA_MC_HOST || currentConfig.minecraft.defaultHost;
     const port = parseInt(process.env.NOCALIA_MC_PORT || currentConfig.minecraft.defaultPort, 10);
-    const mcData = await client.minecraft.getStatusJava(host, port);
+    // Minecraft status is temporarily disabled ("Soon") — no ping performed.
 
     // 2. Compute dynamic stats strings
     const memberCount = guild.memberCount || 0;
     const membersName = `👥・Members: ${memberCount}`;
-    const playersName = mcData.online
-      ? `🎮・Online: ${mcData.players.online} / ${mcData.players.max}`
-      : `🎮・Players: 0`;
-    const statusName = mcData.online ? `🟢・Status: Online` : `🔴・Status: Offline`;
+    const playersName = `🎮・Online: Soon`;
+    const statusName = `🟡・Status: Soon`;
 
     const channelsConfig = currentConfig.stats.channels || {};
 
@@ -123,7 +121,7 @@ class StatsService {
 
     currentConfig.stats.channels = channelsConfig;
     fs.writeFileSync(configPath, JSON.stringify(currentConfig, null, 2));
-    Logger.debug(`Stats updated for ${guild.name}: Members=${memberCount}, MC=${mcData.players?.online || 0}`);
+    Logger.debug(`Stats updated for ${guild.name}: Members=${memberCount}`);
   }
 }
 
